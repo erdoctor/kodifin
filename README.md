@@ -14,6 +14,7 @@
 
 Télécommande Android pour media centers et lecteurs réseau, **sans aucun traceur**.
 Cible Android 16 (API 36), compatible Android 8+.
+Interface Material 3 Expressive, avec thème clair, sombre ou aligné sur le système.
 
 Kodifin pilote avec une seule application les appareils d'une maison : Kodi, Jellyfin, Emby,
 Plex, les renderers UPnP/DLNA, Chromecast, AirPlay 1, Roku, Fire TV et Android TV. Il les
@@ -82,7 +83,7 @@ Les modules `protocol/*` sont des bibliothèques Kotlin/JVM pures, testées sans
 
 ## Build
 
-Prérequis : JDK 17+ et SDK Android (plateforme 37 pour la compilation).
+Prérequis : JDK 17+ et SDK Android (plateforme 37.2 pour la compilation).
 
 ```bash
 ./gradlew test testDebugUnitTest lint assembleDebug
