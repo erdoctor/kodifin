@@ -112,7 +112,8 @@ kotlin {
 }
 
 // Sans traceur : le SDK Cast embarque le transport de télémétrie Google (datatransport /
-// encodeurs Firebase). On l'exclut ; le SDK Cast fonctionne sans (journalisation désactivée).
+// encodeurs Firebase). On l'exclut ; les stubs no-op de :feature:cast satisfont les
+// références du SDK, sans aucun envoi.
 configurations.configureEach {
     exclude(group = "com.google.android.datatransport")
     exclude(group = "com.google.firebase", module = "firebase-encoders")
