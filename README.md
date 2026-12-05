@@ -46,7 +46,9 @@ Le code a été écrit à partir des spécifications publiques de chaque protoco
 - Aucun SDK d'analyse, de publicité ni de rapport de plantage.
 - Le transport de télémétrie Google (`com.google.android.datatransport`), embarqué
   par le SDK Cast, est **exclu** du build (`app/build.gradle.kts`). Des stubs no-op
-  (`feature/cast`) satisfont les références du SDK Cast sans aucun envoi.
+  (`feature/cast`) satisfont les références du SDK Cast sans aucun envoi ; des tests vérifient
+  à chaque mise à jour que le SDK Cast n'utilise rien d'absent des stubs et que ceux-ci ne
+  peuvent rien émettre.
 - `scripts/check-no-trackers.sh` fait échouer la CI si une bibliothèque de pistage
   apparaît dans le classpath release ou dans l'APK.
 - Seuls échanges hors du réseau local : plex.tv, uniquement si l'utilisateur lie un compte Plex.

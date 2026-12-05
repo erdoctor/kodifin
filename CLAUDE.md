@@ -46,7 +46,7 @@ Key design points (spread across several files):
 
 ## Privacy constraints (enforced by CI)
 
-- No analytics, ads or crash-reporting SDKs. `app/build.gradle.kts` excludes `com.google.android.datatransport` and firebase encoders pulled in by the Cast SDK; `feature:cast` ships no-op stubs for the datatransport API the Cast SDK references (nothing is sent); `scripts/check-no-trackers.sh` must stay green.
+- No analytics, ads or crash-reporting SDKs. `app/build.gradle.kts` excludes `com.google.android.datatransport` and firebase encoders pulled in by the Cast SDK; `feature:cast` ships no-op Java stubs of the full public datatransport 5.0.0 API (`src/main/java/com/google/android/datatransport`, nothing is sent). `Datatransport*Test` guard them: every datatransport reference in the Cast SDK bytecode must resolve in the stubs (catches Dependabot Cast bumps), the stubs match the 5.0.0 API (`src/test/resources/datatransport-api-5.0.0.txt`) and may reference no network/I/O/thread type; `scripts/check-no-trackers.sh` must stay green.
 - Controllers must only talk to the controlled device; the only off-LAN traffic allowed is plex.tv when the user links a Plex account.
 - The OkHttp client only follows redirects to the same host (tokens/passwords must not leak).
 
